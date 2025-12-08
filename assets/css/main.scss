@@ -58,10 +58,6 @@ html {
     text-align: center;
     padding: 0;
     transition: all 0.3s ease;
-    
-    &:hover {
-        background-color: rgba(0,0,0,0.1);
-    }
 }
 
 /* --------------------------------------------------------- */
@@ -69,7 +65,6 @@ html {
 /* --------------------------------------------------------- */
 
 body.dark {
-    /* 전체 배경 및 기본 텍스트 */
     background-color: #1e1e1e !important;
     color: #e0e0e0 !important;
 
@@ -93,13 +88,13 @@ body.dark {
 
     /* ---------------- Sidebar (왼쪽 프로필 영역) ---------------- */
     .sidebar {
-        background-color: #252525 !important;
+        background-color: #1e1e1e !important;
         
         /* 프로필 영역 박스 */
         .author__urls-wrapper {
-            background-color: #2d2d2d !important;
+            background-color: #1e1e1e !important;
             button {
-                background-color: #2d2d2d !important;
+                background-color: #1e1e1e !important;
                 color: #fff !important;
                 border-color: #555 !important;
             }
@@ -170,25 +165,18 @@ body.dark {
         }
     }
     
-    /* 게시글 목록 카드 (Archive Item) */
+    /* 게시글 목록 카드 */
     .archive__item-teaser {
         background-color: #2d2d2d !important;
     }
     
-    /* hr 선 */
     hr {
         border-color: #444 !important;
     }
 
-    /* ---------------- 버튼 스타일 (다크모드 내부) ---------------- */
     #toggle-dark-mode {
         border-color: #555;
         color: #fff;
         background-color: #333;
-        
-        &:hover {
-            background-color: #444;
-            color: #ffeb3b;
-        }
     }
 }

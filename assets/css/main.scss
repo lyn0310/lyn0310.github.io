@@ -50,3 +50,17 @@ body.dark .sidebar {
 body.dark h1, body.dark h2, body.dark h3 {
     color: #fff !important;
 }
+
+#toggle-dark-mode {
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: inherit;
+}
+
+body.dark #toggle-dark-mode {
+    border-color: #555;
+    color: #fff;
+}

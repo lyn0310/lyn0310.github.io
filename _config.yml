@@ -37,16 +37,6 @@ author:
     - label: "Instagram"
       icon: "fab fa-instagram"
       url: "https://instagram.com/luy._.una"
-
-nav:
-  - title: "Home"
-    url: /
-  - title: "Categories"
-    url: /categories/
-  - title: "Tags"
-    url: /tags/
-  - title: "About"
-    url: /about/
     
 collections:
   posts:

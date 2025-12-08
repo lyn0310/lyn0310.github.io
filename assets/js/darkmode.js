@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.body.classList.add("dark");
     }
 
-    const btn = document.getElementById("dark-mode-toggle");
+    const btn = document.getElementById("toggle-dark-mode");
     if (!btn) return;
 
     btn.onclick = function () {

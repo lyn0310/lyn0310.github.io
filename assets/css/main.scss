@@ -4,6 +4,8 @@
 
 @import "minimal-mistakes";
 
+
+/* 프로필 이미지 스타일 */
 .sidebar .author__avatar img.u-photo {
     width: 150px !important;
     height: 150px !important;
@@ -13,13 +15,14 @@
     object-fit: cover !important;
 }
 
+/* 프로필 소개글 스타일 */
 .author__bio {
     white-space: normal !important;
     display: block !important;
     line-height: 1.4 !important;
 }
 
-/* 제목 본문 폰트 설정 */
+/* 폰트 설정 (Pretendard) */
 h1, h2, h3, h4, h5, h6 {
     font-family: "Pretendard", sans-serif !important;
     font-weight: 700 !important;
@@ -33,34 +36,159 @@ html {
     font-size: 16px !important;
 }
 
-/* 다크 모드 */
-body.dark {
-    background-color: #1e1e1e !important;
-    color: #e2e2e2 !important;
-}
+/* --------------------------------------------------------- */
+/* 3. 다크 모드 토글 버튼 스타일 (네비게이션 바) */
+/* --------------------------------------------------------- */
 
-body.dark a {
-    color: #9cd3ff !important;
-}
-
-body.dark .sidebar {
-    background: #2a2a2a !important;
-}
-
-body.dark h1, body.dark h2, body.dark h3 {
-    color: #fff !important;
+.nav__items .dark-mode-item {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 10px;
 }
 
 #toggle-dark-mode {
-    cursor: pointer;
     background: transparent;
     border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 0.8rem;
-    color: inherit;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    width: 40px;
+    height: 40px;
+    line-height: 35px;
+    text-align: center;
+    padding: 0;
+    transition: all 0.3s ease;
+    
+    &:hover {
+        background-color: rgba(0,0,0,0.1);
+    }
 }
 
-body.dark #toggle-dark-mode {
-    border-color: #555;
-    color: #fff;
+/* --------------------------------------------------------- */
+/* 4. 다크 모드 색상 오버라이드 (body.dark 클래스 활성화 시) */
+/* --------------------------------------------------------- */
+
+body.dark {
+    /* 전체 배경 및 기본 텍스트 */
+    background-color: #1e1e1e !important;
+    color: #e0e0e0 !important;
+
+    /* 제목 색상 */
+    h1, h2, h3, h4, h5, h6 {
+        color: #ffffff !important;
+    }
+    
+    /* 링크 색상 */
+    a {
+        color: #6ab0f3;
+        &:hover {
+            color: #9cd3ff;
+        }
+    }
+    
+    /* 본문 내 강조 텍스트 */
+    strong {
+        color: #fff;
+    }
+
+    /* ---------------- Sidebar (왼쪽 프로필 영역) ---------------- */
+    .sidebar {
+        background-color: #252525 !important;
+        
+        /* 프로필 영역 박스 */
+        .author__urls-wrapper {
+            background-color: #2d2d2d !important;
+            button {
+                background-color: #2d2d2d !important;
+                color: #fff !important;
+                border-color: #555 !important;
+            }
+        }
+        
+        .author__name {
+            color: #fff !important;
+        }
+        
+        .author__bio {
+            color: #ccc !important;
+        }
+    }
+
+    /* ---------------- Navigation (상단 메뉴) ---------------- */
+    .greedy-nav {
+        background-color: #252525 !important;
+        a {
+            color: #fff !important;
+        }
+        .site-title {
+            color: #fff !important;
+        }
+    }
+
+    /* ---------------- Footer (하단) ---------------- */
+    .page__footer {
+        background-color: #1a1a1a !important;
+        color: #888 !important;
+        
+        footer .fas, footer .fab, footer .far {
+            color: #ccc !important;
+        }
+    }
+
+    /* ---------------- Contents (게시글 내부) ---------------- */
+    
+    /* 인용문 (Blockquote) */
+    blockquote {
+        background-color: #2a2a2a !important;
+        border-left-color: #6ab0f3 !important;
+        color: #ddd !important;
+    }
+
+    /* 코드 블럭 배경 */
+    div.highlighter-rouge, figure.highlight {
+        background-color: #2d2d2d !important;
+    }
+    
+    /* 인라인 코드 (`code`) */
+    code {
+        background-color: #333 !important;
+        color: #ff7b72 !important; 
+        border: none !important;
+    }
+
+    /* 테이블 */
+    table {
+        color: #e0e0e0 !important;
+        th {
+            background-color: #333 !important;
+            border-color: #555 !important;
+            color: #fff !important;
+        }
+        td {
+            border-color: #555 !important;
+            background-color: #1e1e1e !important;
+        }
+    }
+    
+    /* 게시글 목록 카드 (Archive Item) */
+    .archive__item-teaser {
+        background-color: #2d2d2d !important;
+    }
+    
+    /* hr 선 */
+    hr {
+        border-color: #444 !important;
+    }
+
+    /* ---------------- 버튼 스타일 (다크모드 내부) ---------------- */
+    #toggle-dark-mode {
+        border-color: #555;
+        color: #fff;
+        background-color: #333;
+        
+        &:hover {
+            background-color: #444;
+            color: #ffeb3b;
+        }
+    }
 }

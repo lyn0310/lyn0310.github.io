@@ -507,11 +507,38 @@
 
   /* ---------- AI 설정 ---------- */
   .ai-tag{
-    font-size:9.5px; color:#A98A75; border:1px solid #EEDCD0;
-    background:rgba(255,255,255,.7); border-radius:99px; padding:1px 6px;
+    font-size:10px; color:#A98A75; border:1px solid #EEDCD0;
+    background:rgba(255,255,255,.7); border-radius:99px; padding:3px 8px;
     margin-left:3px; white-space:nowrap; font-weight:600;
+    font-family:inherit; line-height:1.35; cursor:pointer;
   }
+  .ai-tag::after{content:'▾'; margin-left:3px; font-size:8px; opacity:.6;}
+  .ai-tag:active{transform:scale(.95);}
   .ai-tag.on{color:#8A5A2E; border-color:#F0CDAE; background:#FFF4E8;}
+  .ai-tag.warn{color:#B4543C; border-color:#F0C6B6; background:#FFF1EB;}
+
+  /* 모델 드롭다운 (iOS 확대 방지: 16px, 네이티브 select 유지) */
+  .model-select{
+    width:100%; margin-top:2px; padding:11px 12px;
+    border:1.5px solid #EFDCCF; border-radius:14px;
+    font-size:16px; font-family:inherit; color:#4B3A33; background:#FFFDFB;
+    -webkit-appearance:none; appearance:none;
+  }
+  .model-select:focus{outline:none; border-color:var(--accent); background:#fff;}
+  .model-select:disabled{opacity:.55;}
+  .model-note{margin-top:7px; font-size:10.5px; line-height:1.55; color:#9A867B; word-break:keep-all;}
+  .model-note b{color:#7A5A48;}
+
+  /* 키 두 개를 따로 저장하는 블록 */
+  .key-block{
+    margin-top:10px; padding:10px 11px;
+    border:1px solid #F1E3D9; border-radius:15px; background:#FFFCFA;
+  }
+  .key-block:first-of-type{margin-top:2px;}
+  .kb-head{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .kb-head b{font-size:12.5px; color:#4C3B34;}
+  .kb-state{font-size:10px; color:#A08C82; white-space:nowrap;}
+  .kb-state.has{color:#3E8B62; font-weight:600;}
   .prov-list{display:flex; flex-direction:column; gap:7px; margin-top:2px;}
   .prov{
     display:flex; gap:9px; align-items:flex-start; text-align:left;
@@ -611,7 +638,7 @@
     </button>
   </header>
 
-  <div class="honesty-strip">음향 특징(음역·횟수·음량·길이)으로 추정하는 시안이에요 · 진단이 아닙니다 <span class="ai-tag" id="aiTag">로컬</span></div>
+  <div class="honesty-strip">음향 특징(음역·횟수·음량·길이)으로 추정하는 시안이에요 · 진단이 아닙니다 <button type="button" class="ai-tag" id="aiTag" aria-haspopup="dialog" aria-label="AI·모델 선택 열기">로컬</button></div>
 
   <main class="chat" id="chat" role="log" aria-live="polite" aria-label="별이의 채팅"></main>
 
@@ -663,7 +690,7 @@
 
   <div class="sblock">
     <h4>2. 숫자는 실제 측정값이에요</h4>
-    <p>말풍선 아래 ‘추정 근거’의 음역(Hz)·발성 횟수·음량·길이는 그 녹음에서 정말로 잰 값이에요. 그 옆 라벨이 <b>AI(Gemini)·AI(OpenAI)·실제 측정(로컬)</b> 중 무엇인지 알려 줘요. 대사 문장을 AI가 썼는지, 기기에 들어 있는 기본 대본인지 구분하는 표시예요.</p>
+    <p>말풍선 아래 ‘추정 근거’의 음역(Hz)·발성 횟수·음량·길이는 그 녹음에서 정말로 잰 값이에요. 그 옆 라벨이 <b>AI(gpt-4o-mini)</b>·<b>AI(gemini-2.5-flash)</b>처럼 어떤 모델이 대사를 썼는지, 아니면 <b>실제 측정(로컬)</b>인지 알려 줘요. 대사 문장을 AI가 썼는지, 기기에 들어 있는 기본 대본인지 구분하는 표시예요.</p>
     <p>반면 칩 버튼으로 만든 대화는 측정이 아니라 <b>‘시뮬레이션’</b> 표시가 붙습니다.</p>
   </div>
 
@@ -675,7 +702,7 @@
   <div class="sblock">
     <h4>4. AI를 켜면, 그때만 소리가 나가요</h4>
     <p>기본값은 <b>로컬 모드</b>예요. 이때 마이크 분석은 전부 기기 안(Web Audio API)에서 하고, 서버로 보내거나 파일로 저장하지 않아요.</p>
-    <p>위 ⚙️ <b>AI 설정</b>에서 직접 API 키를 저장하고 녹음하면, 그때는 <b>Gemini 모드</b>에서 녹음한 소리 파일과 음향 측정값(최근 대화 2~3줄 포함)이 Google로, <b>OpenAI 모드</b>에서 음향 측정값만 OpenAI로 전송돼요. 받아 온 문장은 화면에만 보이고 이 앱이나 우리 쪽에 저장되지 않아요. 키를 삭제하면 다시 아무것도 나가지 않아요.</p>
+    <p>위 ⚙️ <b>AI 설정</b>에서 직접 API 키를 저장하고 녹음하면, 그때는 <b>Gemini 모드</b>에서 녹음한 소리 파일과 음향 측정값(최근 대화 2~3줄 포함)이 Google로, <b>OpenAI 모드</b>에서 음향 측정값만 OpenAI로 전송돼요. 받아 온 문장은 화면에만 보이고 이 앱이나 우리 쪽에 저장되지 않아요. 키를 삭제하면 다시 아무것도 나가지 않아요. 지금 어떤 AI·모델을 쓰는지는 헤더 아래 <b>AI · 모델명</b> 태그를 눌러 바꿀 수 있어요.</p>
     <p>밖으로 나가는 또 하나는 글씨체(주아·나눔스퀘어라운드)를 받아 오는 요청이에요. 폰트 요청에는 소리도 대화도 담기지 않고, 막힌 환경에서는 받아 오지 않고 기기에 있는 둥근 글씨체로 보여요.</p>
   </div>
 
@@ -691,7 +718,7 @@
 <div class="sheet" id="aiSheet" role="dialog" aria-modal="true" aria-labelledby="aiSheetTitle" aria-hidden="true">
   <div class="grab"></div>
   <h3 id="aiSheetTitle">AI 대사 생성 설정</h3>
-  <p class="lead">내 API 키를 <b>이 기기 브라우저에만</b> 저장해요. 키가 없거나 연결이 실패하면 기기 안 분석으로 자동으로 답해요.</p>
+  <p class="lead">내 API 키를 <b>이 기기 브라우저에만</b> 저장해요. 고른 AI·모델은 <b>누르는 즉시</b> 적용되고, 키가 없거나 연결이 실패하면 기기 안 분석으로 자동으로 답해요.</p>
 
   <div class="sblock">
     <h4>1. 어떤 AI로 들을까요?</h4>
@@ -709,22 +736,40 @@
         <span><b>사용 안 함 (로컬 모드)</b><small>기기 안 분석 + 기본 대사 · 아무것도 전송하지 않음</small></span>
       </button>
     </div>
+    <div class="ai-hint" id="aiHint">아직 저장된 키가 없어요. <b>로컬 모드</b>로 동작해요.</div>
   </div>
 
   <div class="sblock">
-    <h4>2. API 키</h4>
-    <input class="key-input" id="aiKeyInput" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="API 키를 붙여넣어 주세요">
-    <div class="key-row">
-      <button class="key-btn solid" id="aiSave">저장</button>
-      <button class="key-btn" id="aiDelete">키 삭제</button>
+    <h4>2. 모델</h4>
+    <select class="model-select" id="aiModelSelect" aria-label="사용할 모델 선택"></select>
+    <div class="model-note" id="aiModelHint"></div>
+  </div>
+
+  <div class="sblock">
+    <h4>3. API 키 — 둘을 따로 저장해요</h4>
+    <div class="key-block" id="keyBlockOpenAI">
+      <div class="kb-head"><b>OpenAI 키</b><span class="kb-state" id="keyStateOpenAI">저장 안 됨</span></div>
+      <input class="key-input" id="keyInputOpenAI" type="password" aria-label="OpenAI API 키" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="sk-… OpenAI 키를 붙여넣어 주세요">
+      <div class="key-row">
+        <button class="key-btn solid" id="keySaveOpenAI">OpenAI 키 저장</button>
+        <button class="key-btn" id="keyDeleteOpenAI">키 삭제</button>
+      </div>
     </div>
-    <div class="ai-hint" id="aiHint">아직 저장된 키가 없어요. <b>로컬 모드</b>로 동작해요.</div>
-    <div class="ai-hint" id="aiLinks">키 발급: Gemini는 <b>Google AI Studio</b>(aistudio.google.com/apikey), OpenAI는 <b>platform.openai.com/api-keys</b>에서 만들어요. 무료 체험 크레딧과 요금은 각 서비스 정책을 따라요.</div>
+    <div class="key-block" id="keyBlockGemini">
+      <div class="kb-head"><b>Gemini 키</b><span class="kb-state" id="keyStateGemini">저장 안 됨</span></div>
+      <input class="key-input" id="keyInputGemini" type="password" aria-label="Gemini API 키" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="AIza… Gemini 키를 붙여넣어 주세요">
+      <div class="key-row">
+        <button class="key-btn solid" id="keySaveGemini">Gemini 키 저장</button>
+        <button class="key-btn" id="keyDeleteGemini">키 삭제</button>
+      </div>
+    </div>
+    <div class="ai-hint" id="aiLinks">키 발급: Gemini는 <b>Google AI Studio</b>(aistudio.google.com/apikey), OpenAI는 <b>platform.openai.com/api-keys</b>에서 만들어요. <b>한쪽 키를 저장해도 다른 쪽 키는 그대로 남아 있어요.</b> 무료 체험 크레딧과 요금은 각 서비스 정책을 따라요.</div>
   </div>
 
   <div class="sblock">
     <h4>＋ 알아 두세요</h4>
     <p><b>Gemini</b> 모드에서는 녹음한 소리 파일과 음향 측정값이, <b>OpenAI</b> 모드에서는 음향 측정값만 전송돼요. 두 경우 모두 최근 대화 2~3줄이 맥락으로 함께 가요.</p>
+    <p>모델을 바꾸면 <b>다음 녹음부터</b> 그 모델로 물어봐요. 작고 빠른 모델(gpt-4o-mini, gemini-2.5-flash)이 기본이고, 큰 모델은 더 정확할 수 있지만 느리고 비싸요. Gemini에서 고른 모델이 잠시 없으면 2.5-flash·2.0-flash로 한 번 더 시도해요.</p>
     <p>키는 이 브라우저 localStorage에만 저장되고 앱 코드나 서버에는 남지 않아요. 브라우저 저장을 지우거나 시크릿 모드로 열면 키도 함께 사라져요.</p>
   </div>
 
@@ -1114,11 +1159,46 @@
      ===================================================================== */
 
   var AI_STORE_KEY = 'byeori.ai.v1';
-  var AI_MODEL = { gemini: 'gemini-2.5-flash', geminiAlt: 'gemini-2.0-flash', openai: 'gpt-4o-mini' };
-  /* 2025-12-01 이후 2.5-flash가 신모델로 자동 라우팅될 수 있어, 마지막 한 단계 더 둔다 */
-  var GEMINI_CHAIN = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-3.5-flash-lite'];
+  /* 제공자별 기본 모델 — 가장 빠르고 저렴한 것 */
+  var AI_DEFAULT_MODELS = { openai: 'gpt-4o-mini', gemini: 'gemini-2.5-flash' };
+  /* 고를 수 있는 모델 — 설정 시트 드롭다운과 요청 본문이 같은 목록을 본다 */
+  var AI_MODELS = {
+    openai: [
+      { id: 'gpt-4o-mini',  note: '기본 · 빠르고 저렴' },
+      { id: 'gpt-4.1-mini', note: '가격 비슷 · 조금 더 똑똑' },
+      { id: 'gpt-4o',       note: '정확도 높음 · 느리고 비쌈' },
+      { id: 'gpt-4.1',      note: '가장 똑똑 · 가장 비쌈' }
+    ],
+    gemini: [
+      { id: 'gemini-2.5-flash', note: '기본 · 오디오 직접 분석' },
+      { id: 'gemini-2.0-flash', note: '이전 세대 · 안정적' },
+      { id: 'gemini-2.5-pro',   note: '정확도 높음 · 느리고 비쌈' }
+    ]
+  };
+  /* 고른 모델이 잠시 없을 때(404) 순서대로 더 시도할 모델 */
+  var GEMINI_TAIL = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-3.5-flash-lite'];
   var AI_KEYS = ['demand', 'greeting', 'alert', 'discomfort', 'mutter'];
   var AI_PROVIDER_NAME = { gemini: 'Gemini', openai: 'OpenAI', off: '로컬' };
+
+  function aiModelIds(provider) {
+    var list = AI_MODELS[provider] || [], out = [];
+    for (var i = 0; i < list.length; i++) out.push(list[i].id);
+    return out;
+  }
+
+  function aiModelValid(provider, id) {
+    return aiModelIds(provider).indexOf(id) >= 0;
+  }
+
+  /* 고른 모델 → 실제로 시도할 모델 순서 */
+  function geminiChain(model) {
+    var out = [];
+    if (model) out.push(model);
+    for (var i = 0; i < GEMINI_TAIL.length; i++) {
+      if (GEMINI_TAIL[i] !== model) out.push(GEMINI_TAIL[i]);
+    }
+    return out;
+  }
 
   /* AI가 돌려준 카테고리 문자열(영문 키·한글 라벨) → 내부 키 */
   function aiCategoryKey(v) {
@@ -1251,8 +1331,9 @@
       }
     };
     /* 2.5-flash는 사고(thinking) 토큰을 꺼서 빠르고 싸게.
-       모델이 thinkingBudget:0을 거부하면(400) noThinking으로 다시 보낸다. */
-    if (model === AI_MODEL.gemini && !noThinking) {
+       모델이 thinkingBudget:0을 거부하면(400) noThinking으로 다시 보낸다.
+       pro 계열은 thinking 설정을 보내지 않는다. */
+    if (isFlash25(model) && !noThinking) {
       gen.thinkingConfig = { thinkingBudget: 0 };
     }
     return {
@@ -1262,9 +1343,13 @@
     };
   }
 
-  function buildOpenAIPayload(f, recent) {
+  function isFlash25(model) {
+    return String(model || '').indexOf('gemini-2.5-flash') === 0;
+  }
+
+  function buildOpenAIPayload(f, recent, model) {
     return {
-      model: AI_MODEL.openai,
+      model: model || AI_DEFAULT_MODELS.openai,
       temperature: 0.9,
       response_format: { type: 'json_object' },
       messages: [
@@ -1328,25 +1413,81 @@
     return s.slice(0, 4) + '…' + s.slice(s.length - 4);
   }
 
-  /* ---------- 저장소(localStorage) — 실패해도 앱은 계속 ---------- */
-  function aiLoadConfig(store) {
-    var empty = { provider: 'off', key: '' };
-    if (!store) return empty;
-    try {
-      var raw = store.getItem(AI_STORE_KEY);
-      if (!raw) return empty;
-      var o = JSON.parse(raw);
-      var p = (o && (o.provider === 'gemini' || o.provider === 'openai')) ? o.provider : 'off';
-      var k = (o && typeof o.key === 'string') ? o.key : '';
-      return { provider: p, key: k };
-    } catch (e) { return empty; }
+  /* ---------- 저장소(localStorage) — 실패해도 앱은 계속 ----------
+     byeori.ai.v1 = { v:2, provider, keys:{openai,gemini}, models:{openai,gemini}, savedAt }
+     v1(단일 {provider, key})는 읽을 때 keys[provider]로 옮겨 준다. */
+
+  function aiEmptyConfig() {
+    return {
+      provider: 'off',
+      keys: { openai: '', gemini: '' },
+      models: { openai: AI_DEFAULT_MODELS.openai, gemini: AI_DEFAULT_MODELS.gemini },
+      migrated: false
+    };
   }
 
-  function aiSaveConfig(store, provider, key) {
-    if (!store) return false;
+  function aiLoadConfig(store) {
+    var cfg = aiEmptyConfig();
+    if (!store) return cfg;
+    var raw = null;
+    try { raw = store.getItem(AI_STORE_KEY); } catch (e) { return cfg; }
+    if (!raw) return cfg;
+    var o = null;
+    try { o = JSON.parse(raw); } catch (e2) { return cfg; }
+    if (!o || typeof o !== 'object') return cfg;
+
+    var p = (o.provider === 'gemini' || o.provider === 'openai') ? o.provider : 'off';
+    cfg.provider = p;
+
+    var keys = (o.keys && typeof o.keys === 'object') ? o.keys : {};
+    if (typeof keys.openai === 'string') cfg.keys.openai = keys.openai;
+    if (typeof keys.gemini === 'string') cfg.keys.gemini = keys.gemini;
+
+    /* v1 단일 키({key} 또는 {apiKey}) → keys[provider]로 마이그레이션.
+       제공자를 모를 때(off)는 키 접두사로 추정한다. */
+    var legacy = '';
+    if (typeof o.apiKey === 'string') legacy = o.apiKey;
+    else if (typeof o.key === 'string') legacy = o.key;
+    if (legacy) {
+      var target = p;
+      if (target === 'off') {
+        if (legacy.indexOf('sk-') === 0) target = 'openai';
+        else if (legacy.indexOf('AIza') === 0) target = 'gemini';
+      }
+      if (target !== 'off' && !cfg.keys[target]) {
+        cfg.keys[target] = legacy;
+        cfg.migrated = true;
+      }
+    }
+
+    var models = (o.models && typeof o.models === 'object') ? o.models : {};
+    if (aiModelValid('openai', models.openai)) cfg.models.openai = models.openai;
+    if (aiModelValid('gemini', models.gemini)) cfg.models.gemini = models.gemini;
+    /* v1.x 단일 model 문자열도 받아 준다 */
+    if (typeof o.model === 'string') {
+      if (aiModelValid('openai', o.model)) cfg.models.openai = o.model;
+      if (aiModelValid('gemini', o.model)) cfg.models.gemini = o.model;
+    }
+    return cfg;
+  }
+
+  function aiSaveConfig(store, cfg) {
+    if (!store || !cfg || !cfg.keys) return false;
+    var hasAny = !!(cfg.keys.openai || cfg.keys.gemini);
     try {
-      if (!key) { store.removeItem(AI_STORE_KEY); return true; }
-      store.setItem(AI_STORE_KEY, JSON.stringify({ v: 1, provider: provider, key: key, savedAt: (new Date()).getTime() }));
+      if (!hasAny) { store.removeItem(AI_STORE_KEY); return true; }
+      var models = cfg.models || {};
+      var out = {
+        v: 2,
+        provider: (cfg.provider === 'gemini' || cfg.provider === 'openai') ? cfg.provider : 'off',
+        keys: { openai: cfg.keys.openai || '', gemini: cfg.keys.gemini || '' },
+        models: {
+          openai: aiModelValid('openai', models.openai) ? models.openai : AI_DEFAULT_MODELS.openai,
+          gemini: aiModelValid('gemini', models.gemini) ? models.gemini : AI_DEFAULT_MODELS.gemini
+        },
+        savedAt: (new Date()).getTime()
+      };
+      store.setItem(AI_STORE_KEY, JSON.stringify(out));
       return true;
     } catch (e) { return false; }
   }
@@ -1494,17 +1635,24 @@
 
   var aiState = (function () {
     var c = aiLoadConfig(storage);
-    return { provider: c.provider, key: c.key, busy: false, lastError: '' };
+    return { provider: c.provider, keys: c.keys, models: c.models, busy: false, lastError: '' };
   })();
 
   var recentTurns = [];   /* 최근 대사 3줄 — AI에 맥락으로 전달 */
 
   function aiReady() {
-    return !aiState.busy && !!aiState.key &&
+    return !aiState.busy && !!aiState.keys[aiState.provider] &&
       (aiState.provider === 'gemini' || aiState.provider === 'openai');
   }
 
   function aiProviderName() { return AI_PROVIDER_NAME[aiState.provider] || '로컬'; }
+
+  function aiTagLabel() {
+    var p = aiState.provider;
+    if (p === 'off') return '로컬';
+    if (!aiState.keys[p]) return '키 필요';
+    return 'AI · ' + (aiState.models[p] || AI_DEFAULT_MODELS[p] || '');
+  }
 
   function recentContext() {
     var out = [];
@@ -1514,9 +1662,15 @@
 
   function refreshAiTag() {
     if (!aiTag) return;
-    var on = aiState.provider !== 'off' && !!aiState.key;
-    aiTag.textContent = on ? ('AI · ' + aiProviderName()) : (aiState.provider === 'off' ? '로컬' : '키 필요');
+    var p = aiState.provider;
+    var label = aiTagLabel();
+    var on = p !== 'off' && !!aiState.keys[p];
+    aiTag.textContent = label;
     aiTag.classList.toggle('on', on);
+    aiTag.classList.toggle('warn', p !== 'off' && !aiState.keys[p]);
+    if (aiTag.setAttribute) {
+      aiTag.setAttribute('aria-label', 'AI·모델 선택 열기 (지금: ' + label + ')');
+    }
   }
 
   /* ---------- MediaRecorder로 오디오 동시 녹음 ---------- */
@@ -1702,24 +1856,25 @@
     });
   }
 
-  function geminiRequest(f, recent, audio, key) {
-    /* 2.5-flash → (없으면) 2.0-flash → (그래도 없으면) 신형 flash-lite */
-    return geminiTry(GEMINI_CHAIN, 0, f, recent, audio, key, false);
+  function geminiRequest(f, recent, audio, key, model) {
+    var chain = geminiChain(model || AI_DEFAULT_MODELS.gemini);
+    return geminiTry(chain, 0, f, recent, audio, key, false);
   }
 
-  function openaiRequest(f, recent, key) {
-    var payload = buildOpenAIPayload(f, recent);
+  function openaiRequest(f, recent, key, model) {
+    var payload = buildOpenAIPayload(f, recent, model || AI_DEFAULT_MODELS.openai);
     return postJson('https://api.openai.com/v1/chat/completions', payload,
       { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key }, 20000)
       .then(function (r) { return finishOpenAI(r, key); });
   }
 
-  function addThinking(provider) {
+  function addThinking(provider, model) {
     hideEmpty();
     addDaySepIfNeeded();
     var d = document.createElement('div');
     d.className = 'notice ai-think';
-    d.innerHTML = '<span class="mini-spin"></span><span>' + esc(provider) + '가 별이 소리를 듣고 대사를 쓰는 중…</span>';
+    d.innerHTML = '<span class="mini-spin"></span><span>' + esc(provider) +
+      (model ? '(' + esc(model) + ')' : '') + '가 별이 소리를 듣고 대사를 쓰는 중…</span>';
     chatEl.appendChild(d);
     scrollToEnd();
     return d;
@@ -1729,21 +1884,22 @@
     if (d && d.parentNode) d.parentNode.removeChild(d);
   }
 
-  /* AI 호출 1회: 성공하면 {key, reply, reason, careTip, provider} */
-  function aiRun(f, audioPromise, provider, key) {
+  /* AI 호출 1회: 성공하면 {key, reply, reason, careTip, provider, model} */
+  function aiRun(f, audioPromise, provider, key, model) {
     if (!aiReady()) return Promise.reject(new Error('AI 꺼짐'));
     aiState.busy = true;
-    var thinking = addThinking(AI_PROVIDER_NAME[provider] || 'AI');
+    var thinking = addThinking(AI_PROVIDER_NAME[provider] || 'AI', model);
     var recent = recentContext();
 
     var audioP = (provider === 'gemini') ? audioPromise : Promise.resolve(null);
     return audioP.then(function (audio) {
-      if (provider === 'gemini') return geminiRequest(f, recent, audio, key);
-      return openaiRequest(f, recent, key);
+      if (provider === 'gemini') return geminiRequest(f, recent, audio, key, model);
+      return openaiRequest(f, recent, key, model);
     }).then(function (out) {
       aiState.busy = false;
       removeNode(thinking);
       out.provider = provider;
+      out.model = model;
       aiState.lastError = '';
       return out;
     }, function (err) {
@@ -1765,7 +1921,8 @@
       reasons: base.reasons,
       weak: false,
       share: base.share,
-      ai: ai.provider
+      ai: ai.provider,
+      model: ai.model || ''
     };
   }
 
@@ -1897,6 +2054,7 @@
 
     var sim = !!(opts && opts.simulated);
     var aiName = (opts && opts.ai) ? (opts.ai === 'gemini' ? 'Gemini' : 'OpenAI') : '';
+    var aiModel = (opts && opts.model) ? String(opts.model) : (opts && opts.ai ? (aiState.models[opts.ai] || '') : '');
     var reply = (opts && opts.reply) ? opts.reply : pickLine(res.key, features.lowRatio >= 0.45 && features.f0Med < 420 ? 'growl' : '');
     var aiReason = (opts && opts.reason) ? opts.reason : '';
     var aiTip = (opts && opts.careTip) ? opts.careTip : '';
@@ -1906,7 +2064,7 @@
 
     var chips = evidenceChips(features);
     var evLabel = sim ? '추정 근거 · 예시 프로파일'
-      : (aiName ? '추정 근거 · AI(' + aiName + ')' : '추정 근거 · 실제 측정(로컬)');
+      : (aiName ? '추정 근거 · AI(' + (aiModel || aiName) + ')' : '추정 근거 · 실제 측정(로컬)');
 
     var html = '' +
       '<div class="ava">🐶</div>' +
@@ -2387,14 +2545,15 @@
       if (!useAi) { addBubble(feats, res); return; }
 
       var provider = aiState.provider;
-      var key = aiState.key;
+      var key = aiState.keys[provider] || '';
+      var model = aiState.models[provider] || AI_DEFAULT_MODELS[provider] || '';
       var audioP = (provider === 'gemini')
         ? audioPromise.then(function (blob) { return audioToGeminiAudio(blob); })['catch'](function () { return null; })
         : Promise.resolve(null);
 
-      aiRun(feats, audioP, provider, key).then(function (ai) {
+      aiRun(feats, audioP, provider, key, model).then(function (ai) {
         addBubble(feats, mergeAiResult(res, ai), {
-          ai: ai.provider, reply: ai.reply, reason: ai.reason, careTip: ai.careTip
+          ai: ai.provider, model: ai.model, reply: ai.reply, reason: ai.reason, careTip: ai.careTip
         });
       })['catch'](function () {
         /* AI 실패 → 로컬 폴백. 앱은 멈추지 않음 */
@@ -2493,9 +2652,15 @@
   /* ---------- AI 설정 시트 ---------- */
   var aiSheet = $('aiSheet');
   var aiSheetBg = $('aiSheetBg');
-  var aiKeyInput = $('aiKeyInput');
   var aiHint = $('aiHint');
+  var aiModelSelect = $('aiModelSelect');
+  var aiModelHint = $('aiModelHint');
   var provBtns = [['gemini', $('provGemini')], ['openai', $('provOpenAI')], ['off', $('provOff')]];
+  var keyInputs = { openai: $('keyInputOpenAI'), gemini: $('keyInputGemini') };
+  var keyStates = { openai: $('keyStateOpenAI'), gemini: $('keyStateGemini') };
+  var keySaves = { openai: $('keySaveOpenAI'), gemini: $('keySaveGemini') };
+  var keyDeletes = { openai: $('keyDeleteOpenAI'), gemini: $('keyDeleteGemini') };
+  var AI_PROVIDERS = ['openai', 'gemini'];
   var provPick = 'off';
 
   function setProvPick(p) {
@@ -2515,22 +2680,90 @@
     if (aiHint.classList) aiHint.classList.toggle('warn', !!warn);
   }
 
+  /* 지금 상태를 한 줄로. (키는 마스크만 보여 준다) */
   function refreshHint() {
-    if (aiState.provider !== 'off' && aiState.key) {
-      hint('<b>' + aiProviderName() + '</b> 키가 저장돼 있어요 (' + esc(maskKey(aiState.key)) + '). 녹음하면 이 AI가 대사를 만들어요.');
-    } else if (aiState.provider !== 'off') {
-      hint('AI를 쓰려면 키를 저장해 주세요. 지금은 <b>로컬 모드</b>로 동작해요.', true);
-    } else if (aiState.key) {
-      hint('키는 저장돼 있지만 <b>사용 안 함(로컬 모드)</b>이에요. AI로 들으려면 위에서 Gemini나 OpenAI를 골라 주세요.');
+    var p = aiState.provider;
+    var k = aiState.keys[p] || '';
+    if (p !== 'off' && k) {
+      hint('<b>' + aiProviderName() + ' · ' + esc(aiState.models[p]) + '</b> 로 들을 준비가 됐어요. 녹음하면 이 모델이 대사를 써요.');
+    } else if (p !== 'off') {
+      hint(aiProviderName() + '를 골랐는데 아직 키가 없어요. 아래 <b>' + aiProviderName() + ' 키</b>를 저장하면 켜지고, 지금은 <b>로컬 모드</b>로 동작해요.', true);
+    } else if (aiState.keys.openai || aiState.keys.gemini) {
+      hint('키는 저장돼 있지만 <b>사용 안 함(로컬 모드)</b>이에요. AI로 들으려면 위에서 OpenAI나 Gemini를 골라 주세요.');
     } else {
-      hint('저장된 키가 없어요. <b>로컬 모드</b>로 동작해요.');
+      hint('아직 저장된 키가 없어요. <b>로컬 모드</b>로 동작해요.');
     }
   }
 
-  function openAiSheet() {
+  /* 두 키의 저장 상태(마스크)와 입력란 안내 문구 */
+  function refreshKeyStates() {
+    for (var i = 0; i < AI_PROVIDERS.length; i++) {
+      var p = AI_PROVIDERS[i];
+      var k = aiState.keys[p] || '';
+      var st = keyStates[p];
+      if (st) {
+        st.textContent = k ? ('저장됨 · ' + maskKey(k)) : '저장 안 됨';
+        if (st.classList) st.classList.toggle('has', !!k);
+      }
+      var inp = keyInputs[p];
+      if (inp && inp.setAttribute) {
+        inp.setAttribute('placeholder', k
+          ? ('저장됨 · ' + maskKey(k) + ' — 새 키를 붙여넣으면 바뀌어요')
+          : (p === 'openai' ? 'sk-… OpenAI 키를 붙여넣어 주세요' : 'AIza… Gemini 키를 붙여넣어 주세요'));
+      }
+    }
+  }
+
+  function refreshModelSelect() {
+    if (!aiModelSelect) return;
+    var p = provPick;
+    var list = AI_MODELS[p] || [];
+    if (!list.length) {
+      aiModelSelect.innerHTML = '';
+      aiModelSelect.disabled = true;
+      if (aiModelHint) aiModelHint.innerHTML = '로컬 모드에서는 모델을 고르지 않아요. AI로 들으려면 위에서 OpenAI나 Gemini를 골라 주세요.';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      html += '<option value="' + esc(list[i].id) + '">' + esc(list[i].id + ' — ' + list[i].note) + '</option>';
+    }
+    aiModelSelect.innerHTML = html;
+    aiModelSelect.disabled = false;
+    aiModelSelect.value = aiState.models[p] || AI_DEFAULT_MODELS[p];
+    refreshModelHint();
+  }
+
+  function refreshModelHint() {
+    if (!aiModelHint) return;
+    var p = provPick;
+    if (!AI_MODELS[p]) return;
+    var id = (aiModelSelect && aiModelSelect.value) ? String(aiModelSelect.value) : aiState.models[p];
+    var list = AI_MODELS[p], note = '';
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) note = list[i].note;
+    aiModelHint.innerHTML = '<b>' + esc(id) + '</b>' + (note ? ' · ' + esc(note) : '') +
+      (p === 'gemini' ? ' · 녹음 파일을 그대로 보내요' : ' · 음향 수치만 보내요');
+  }
+
+  /* 상태 저장. 실패해도 이번 화면에서는 계속 쓴다. */
+  function aiPersist() {
+    return aiSaveConfig(storage, aiState);
+  }
+
+  function refreshAiSheet() {
     setProvPick(aiState.provider);
-    if (aiKeyInput) aiKeyInput.value = aiState.key || '';
+    refreshKeyStates();
+    refreshModelSelect();
     refreshHint();
+    refreshAiTag();
+  }
+
+  function openAiSheet() {
+    refreshAiSheet();
+    for (var i = 0; i < AI_PROVIDERS.length; i++) {
+      var inp = keyInputs[AI_PROVIDERS[i]];
+      if (inp) inp.value = '';
+    }
     if (aiSheet) { aiSheet.classList.add('on'); aiSheet.setAttribute('aria-hidden', 'false'); }
     if (aiSheetBg) aiSheetBg.classList.add('on');
   }
@@ -2540,46 +2773,102 @@
     if (aiSheetBg) aiSheetBg.classList.remove('on');
   }
 
-  function saveAi() {
-    var key = aiKeyInput ? String(aiKeyInput.value || '').trim() : '';
-    if (provPick !== 'off' && !key) {
-      hint('API 키를 입력해야 저장돼요. 키 없이 쓰려면 <b>사용 안 함(로컬 모드)</b>을 골라 주세요.', true);
-      return false;
-    }
-    var ok = aiSaveConfig(storage, provPick, key);
-    aiState.provider = provPick;
-    aiState.key = key;
-    if (aiKeyInput) aiKeyInput.value = key;
-    refreshAiTag();
+  /* 제공자 하나 고르기 — 누르는 즉시 적용 */
+  function selectProvider(p) {
+    aiState.provider = (p === 'gemini' || p === 'openai') ? p : 'off';
+    var ok = aiPersist();
+    refreshAiSheet();
     if (!ok) {
-      if (key) {
-        hint('브라우저 저장이 막혀 있어요(사파리 개인정보 보호 모드일 수 있어요). 이번 화면에서만 키를 기억해요.', true);
-        return true;
-      }
-      hint('이 브라우저에서는 저장이 막혀 있어요. 사파리 개인정보 보호 모드에서는 저장이 안 될 수 있어요.', true);
+      hint('브라우저 저장이 막혀 있어요(사파리 개인정보 보호 모드일 수 있어요). 이번 화면에서만 기억해요.', true);
+      return;
+    }
+    var name = AI_PROVIDER_NAME[aiState.provider];
+    if (aiState.provider === 'off') {
+      hint('아무것도 전송하지 않는 <b>로컬 모드</b>로 바꿨어요. 저장된 키는 지우지 않아요.');
+    } else if (!aiState.keys[aiState.provider]) {
+      refreshHint();
+      var inp = keyInputs[aiState.provider];
+      if (inp && inp.focus) { try { inp.focus(); } catch (e) {} }
+    } else {
+      hint('<b>' + name + ' · ' + esc(aiState.models[aiState.provider]) + '</b> 로 바꿨어요. 다음 녹음부터 이 모델로 물어봐요.');
+    }
+  }
+
+  /* 제공자별 키 저장 — 다른 쪽 키는 건드리지 않는다 */
+  function saveKeyFor(p) {
+    if (!AI_MODELS[p]) return false;
+    var inp = keyInputs[p];
+    var key = inp ? String(inp.value || '').trim() : '';
+    var name = AI_PROVIDER_NAME[p];
+    if (!key) {
+      hint(name + ' 키를 입력 칸에 붙여넣어 주세요. (저장된 키는 그대로 있어요)', true);
       return false;
     }
-    refreshHint();
+    var odd = (p === 'openai' && key.indexOf('sk-') !== 0) || (p === 'gemini' && key.indexOf('AIza') !== 0);
+    aiState.keys[p] = key;
+    var switched = false;
+    if (aiState.provider === 'off') { aiState.provider = p; switched = true; }
+    var ok = aiPersist();
+    if (inp) inp.value = '';
+    refreshAiSheet();
+    if (!ok) {
+      hint('브라우저 저장이 막혀 있어요(사파리 개인정보 보호 모드일 수 있어요). 이번 화면에서만 키를 기억해요.', true);
+      return true;
+    }
+    var msg = name + ' 키를 저장했어요 (' + esc(maskKey(key)) + ').';
+    if (switched) msg += ' <b>' + name + ' · ' + esc(aiState.models[p]) + '</b> 모드로 켰어요.';
+    else if (aiState.provider !== p) msg += ' 지금 쓰는 AI는 <b>' + aiProviderName() + '</b>라서, 바꾸려면 위에서 ' + name + '를 눌러 주세요.';
+    if (odd) msg += ' 다만 ' + name + ' 키는 보통 ' + (p === 'openai' ? 'sk-' : 'AIza') + '로 시작해요. 잘못 붙여넣었다면 다시 확인해 주세요.';
+    hint(msg, !!odd);
     return true;
   }
 
-  function deleteAiKey() {
-    aiClearConfig(storage);
-    aiState.provider = 'off';
-    aiState.key = '';
-    setProvPick('off');
-    if (aiKeyInput) aiKeyInput.value = '';
-    refreshAiTag();
-    hint('키를 지웠어요. 이제 아무것도 전송하지 않는 <b>로컬 모드</b>로 동작해요.');
+  /* 한쪽 키만 삭제 — 다른 쪽 키와 모델 선택은 남는다 */
+  function deleteKeyFor(p) {
+    if (!AI_MODELS[p]) return false;
+    var name = AI_PROVIDER_NAME[p];
+    var other = (p === 'openai') ? 'gemini' : 'openai';
+    aiState.keys[p] = '';
+    var wasActive = (aiState.provider === p);
+    if (wasActive) aiState.provider = 'off';
+    var ok = aiPersist();
+    var inp = keyInputs[p];
+    if (inp) inp.value = '';
+    refreshAiSheet();
+    if (!ok) {
+      hint('키는 지웠어요. 다만 브라우저 저장은 지우지 못해서, 페이지를 새로 열면 다시 나타날 수 있어요.', true);
+      return true;
+    }
+    var msg = name + ' 키를 지웠어요.';
+    if (wasActive) {
+      msg += aiState.keys[other]
+        ? ' 이제 <b>로컬 모드</b>로 동작해요(' + AI_PROVIDER_NAME[other] + ' 키는 그대로 있어요).'
+        : ' 이제 아무것도 전송하지 않는 <b>로컬 모드</b>로 동작해요.';
+    } else {
+      msg += ' 지금 쓰는 ' + aiProviderName() + ' 모드는 그대로예요.';
+    }
+    hint(msg);
+    return true;
   }
 
   function bindProv(name, btn) {
     if (!btn) return;
-    btn.addEventListener('click', function () {
-      setProvPick(name);
-      if (name === aiState.provider && aiState.key) { refreshHint(); return; }
-      hint('‘' + (AI_PROVIDER_NAME[name] || name) + '’ 선택됨 · 아래 <b>저장</b>을 눌러야 적용돼요.');
-    });
+    btn.addEventListener('click', function () { selectProvider(name); });
+  }
+
+  /* 모델 고르기 — 누르는 즉시 적용 */
+  function selectModel(p, id) {
+    if (!AI_MODELS[p] || !aiModelValid(p, id)) return false;
+    aiState.models[p] = id;
+    var ok = aiPersist();
+    refreshModelHint();
+    refreshAiTag();
+    if (!ok) {
+      hint('브라우저 저장이 막혀 있어요(사파리 개인정보 보호 모드일 수 있어요). 이번 화면에서만 기억해요.', true);
+      return true;
+    }
+    hint('<b>' + AI_PROVIDER_NAME[p] + '</b> 모델을 <b>' + esc(id) + '</b>로 바꿨어요. 다음 녹음부터 이 모델로 물어봐요.');
+    return true;
   }
 
   /* 안내 시트 */
@@ -2600,12 +2889,27 @@
   $('sheetClose').addEventListener('click', closeSheet);
   sheetBg.addEventListener('click', closeSheet);
 
-  /* AI 설정 이벤트 */
+  /* AI 설정 이벤트 — 고르는 즉시 적용, 키는 제공자별로 따로 */
   $('btnAi').addEventListener('click', openAiSheet);
+  if (aiTag) aiTag.addEventListener('click', openAiSheet);   /* 헤더 아래 태그 1탭 → 설정 시트 */
   $('aiSheetClose').addEventListener('click', closeAiSheet);
   if (aiSheetBg) aiSheetBg.addEventListener('click', closeAiSheet);
-  $('aiSave').addEventListener('click', function () { saveAi(); });
-  $('aiDelete').addEventListener('click', deleteAiKey);
+  if (aiModelSelect) {
+    aiModelSelect.addEventListener('change', function () {
+      selectModel(provPick, String(aiModelSelect.value || ''));
+    });
+  }
+  for (var ki = 0; ki < AI_PROVIDERS.length; ki++) {
+    (function (p) {
+      if (keySaves[p]) keySaves[p].addEventListener('click', function () { saveKeyFor(p); });
+      if (keyDeletes[p]) keyDeletes[p].addEventListener('click', function () { deleteKeyFor(p); });
+      if (keyInputs[p]) {
+        keyInputs[p].addEventListener('keydown', function (ev) {
+          if (ev && ev.key === 'Enter') { try { ev.preventDefault(); } catch (e) {} saveKeyFor(p); }
+        });
+      }
+    })(AI_PROVIDERS[ki]);
+  }
   bindProv('gemini', $('provGemini'));
   bindProv('openai', $('provOpenAI'));
   bindProv('off', $('provOff'));
@@ -2640,6 +2944,9 @@
   showEmpty();
   refreshAiTag();
 
+  /* 이전 버전의 단일 키 저장이 남아 있으면 새 모양(keys)으로 다시 써 둔다 */
+  if (aiLoadConfig(storage).migrated) aiPersist();
+
   /* 상태 줄 (앱 내 진단용, 화면에는 안 보임) */
   window.__byeori = {
     analyzeFrames: analyzeFrames,
@@ -2649,8 +2956,24 @@
     isTooQuiet: isTooQuiet,
     ai: {
       state: function () {
-        return { provider: aiState.provider, hasKey: !!aiState.key, keyMask: maskKey(aiState.key), storage: !!storage };
+        var p = aiState.provider;
+        return {
+          provider: p,
+          model: aiState.models[p] || '',
+          hasKey: !!aiState.keys[p],
+          keys: { openai: !!aiState.keys.openai, gemini: !!aiState.keys.gemini },
+          keyMask: maskKey(aiState.keys[p] || ''),
+          tag: aiTagLabel(),
+          storage: !!storage
+        };
       },
+      models: AI_MODELS,
+      defaults: AI_DEFAULT_MODELS,
+      modelIds: aiModelIds,
+      modelValid: aiModelValid,
+      chain: geminiChain,
+      loadConfig: aiLoadConfig,
+      saveConfig: aiSaveConfig,
       measurement: aiMeasurement,
       buildGeminiPayload: buildGeminiPayload,
       buildOpenAIPayload: buildOpenAIPayload,
@@ -2659,10 +2982,10 @@
       encodeWavBase64: encodeWavBase64,
       bytesToBase64: bytesToBase64,
       aiErrorText: aiErrorText,
-      models: AI_MODEL,
+      maskKey: maskKey,
       storeKey: AI_STORE_KEY
     },
-    version: '1.1-ai'
+    version: '1.2-multikey'
   };
 })();
 </script>

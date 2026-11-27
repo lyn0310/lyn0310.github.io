@@ -2721,9 +2721,11 @@
     if (!list.length) {
       aiModelSelect.innerHTML = '';
       aiModelSelect.disabled = true;
+      if (aiModelSelect.style) aiModelSelect.style.display = 'none';
       if (aiModelHint) aiModelHint.innerHTML = '로컬 모드에서는 모델을 고르지 않아요. AI로 들으려면 위에서 OpenAI나 Gemini를 골라 주세요.';
       return;
     }
+    if (aiModelSelect.style) aiModelSelect.style.display = '';
     var html = '';
     for (var i = 0; i < list.length; i++) {
       html += '<option value="' + esc(list[i].id) + '">' + esc(list[i].id + ' — ' + list[i].note) + '</option>';
